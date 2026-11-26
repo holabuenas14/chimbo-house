@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Exploración descriptiva de 65 valores anuales entre 1961 y 2025.">
+  <title>Proyecto Papoi · Análisis temporal de una serie anual</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --tinta: #172b3d;
+      --muted: #587084;
+      --azul: #2563a6;
+      --verde: #16827a;
+      --fondo: #f3f7fa;
+      --borde: #dce6ed;
+      --blanco: #ffffff;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--tinta);
+      background: var(--fondo);
+      line-height: 1.65;
+    }
+
+    a { color: var(--azul); }
+
+    .barra {
+      position: sticky;
+      z-index: 2;
+      top: 0;
+      border-bottom: 1px solid var(--borde);
+      background: rgb(255 255 255 / 94%);
+      backdrop-filter: blur(12px);
+    }
+
+    .navegacion {
+      display: flex;
+      max-width: 1160px;
+      margin: auto;
+      padding: 0.8rem 1.4rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .marca { font-weight: 750; letter-spacing: -0.02em; }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 0.35rem 1rem;
+    }
+
+    nav a {
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-decoration: none;
+    }
+
+    nav a:hover, nav a:focus-visible { color: var(--azul); }
+
+    main {
+      width: min(100% - 2rem, 1080px);
+      margin: 2rem auto 4rem;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(2rem, 7vw, 5rem);
+      border-radius: 1.5rem;
+      color: var(--blanco);
+      background: linear-gradient(125deg, #102b45 0%, #174e67 58%, #16827a 100%);
+      box-shadow: 0 24px 60px rgb(22 53 73 / 15%);
+    }
+
+    .hero::after {
+      position: absolute;
+      right: -4rem;
+      bottom: -9rem;
+      width: 23rem;
+      height: 23rem;
+      border: 1px solid rgb(255 255 255 / 22%);
+      border-radius: 50%;
+      box-shadow: 0 0 0 2.3rem rgb(255 255 255 / 5%), 0 0 0 5rem rgb(255 255 255 / 4%);
+      content: "";
+    }
+
+    .ceja {
+      margin: 0 0 0.6rem;
+      color: #b6e3df;
+      font-size: 0.78rem;
+      font-weight: 750;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      max-width: 760px;
+      margin-bottom: 1rem;
+      font-size: clamp(2.2rem, 7vw, 4.4rem);
+      letter-spacing: -0.055em;
+      line-height: 1.04;
+    }
+
+    .hero > p:not(.ceja) {
+      max-width: 680px;
+      color: #e0edf3;
+      font-size: 1.08rem;
+    }
+
+    .autor { color: #c8dce6; font-size: 0.92rem; }
+
+    .seccion { margin-top: 2rem; }
+
+    .panel {
+      padding: clamp(1.3rem, 4vw, 2.2rem);
+      border: 1px solid var(--borde);
+      border-radius: 1.1rem;
+      background: var(--blanco);
+      box-shadow: 0 8px 26px rgb(25 54 74 / 4%);
+    }
+
+    h2 {
+      margin-bottom: 0.55rem;
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      letter-spacing: -0.035em;
+    }
+
+    h3 { margin-bottom: 0.4rem; font-size: 1.08rem; }
+
+    .introduccion {
+      max-width: 800px;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .rejilla {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1.2rem;
+    }
+
+    .dato {
+      padding: 1.2rem;
+      border: 1px solid var(--borde);
+      border-radius: 0.9rem;
+      background: #fbfdfe;
+    }
+
+    .dato strong {
+      display: block;
+      color: var(--azul);
+      font-size: 1.65rem;
+      letter-spacing: -0.04em;
+    }
+
+    .dato span { color: var(--muted); font-size: 0.9rem; }
+
+    .tabla-contenedor { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th, td { padding: 0.8rem; border-bottom: 1px solid var(--borde); }
+    th { color: var(--muted); font-size: 0.86rem; }
+    code { color: #234f71; }
+
+    .nota {
+      padding: 0.9rem 1rem;
+      border-left: 3px solid #d5a548;
+      border-radius: 0.3rem;
+      color: #594a2e;
+      background: #fff9eb;
+    }
+
+    .grafico {
+      display: block;
+      width: 100%;
+      height: 540px;
+      margin: 1.1rem 0 0.7rem;
+      border: 1px solid var(--borde);
+      border-radius: 0.8rem;
+      background: var(--blanco);
+    }
+
+    .enlace-grafico { font-size: 0.92rem; }
+    .rejilla-texto { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    ul { padding-left: 1.2rem; }
+    li + li { margin-top: 0.35rem; }
+
+    footer {
+      margin-top: 2rem;
+      padding: 1.5rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 700px) {
+      .navegacion { align-items: flex-start; flex-direction: column; }
+      nav { justify-content: flex-start; }
+      .rejilla { grid-template-columns: 1fr; }
+      .rejilla-texto { grid-template-columns: 1fr; }
+      .grafico { height: 560px; }
+      main { width: min(100% - 1rem, 1080px); margin-top: 0.6rem; }
+      .hero { border-radius: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="barra">
+    <div class="navegacion">
+      <a class="marca" href="#inicio">Proyecto Papoi</a>
+      <nav aria-label="Navegación principal">
+        <a href="#dataset">Dataset</a>
+        <a href="#variables">Variables</a>
+        <a href="#graficos">Gráficos</a>
+        <a href="#hallazgos">Hallazgos</a>
+        <a href="#limitaciones">Limitaciones</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero" aria-labelledby="titulo">
+      <p class="ceja">Análisis exploratorio · serie anual</p>
+      <h1 id="titulo">Proyecto Papoi</h1>
+      <p class="ceja">Análisis temporal de una serie anual</p>
+      <p>Una exploración descriptiva de los valores registrados entre 1961 y 2025: su distribución y sus variaciones a lo largo del tiempo.</p>
+      <p class="autor">Autor: pendiente de indicar</p>
+    </section>
+
+    <section class="seccion panel" id="contexto">
+      <p class="ceja">01 · Introducción</p>
+      <h2>Qué se observa</h2>
+      <p class="introduccion">El conjunto disponible relaciona un año con un valor numérico. Esta página resume únicamente los registros del archivo proporcionado; no se atribuye al valor una unidad, interpretación o contexto que el CSV no documenta.</p>
+    </section>
+
+    <section class="seccion panel" id="dataset">
+      <p class="ceja">02 · Dataset</p>
+      <h2>Una observación por año</h2>
+      <p>El archivo de origen disponible es <code>Hoja 3_data.csv</code>. Tiene separador punto y coma y utiliza coma decimal. La fuente original y la metodología de recolección no están indicadas.</p>
+      <div class="rejilla" aria-label="Resumen del dataset">
+        <div class="dato"><strong>65</strong><span>registros válidos</span></div>
+        <div class="dato"><strong>1961–2025</strong><span>años observados</span></div>
+        <div class="dato"><strong>2</strong><span>variables</span></div>
+      </div>
+      <p class="nota" style="margin-top: 1.2rem;">Se encontraron 0 celdas vacías y 0 filas duplicadas. Hay un registro para cada año del intervalo 1961–2025.</p>
+    </section>
+
+    <section class="seccion panel" id="metodologia">
+      <p class="ceja">03 · Metodología</p>
+      <h2>Lectura y preparación</h2>
+      <p>El CSV se leyó respetando `;` como delimitador y la coma como separador decimal. Se renombraron las variables para el archivo limpio, se conservaron los 65 registros y los años se ordenaron cronológicamente para la serie temporal. No se imputaron datos, no se agregaron años y no se excluyeron valores.</p>
+      <p>La metodología de recolección original está pendiente de confirmar.</p>
+    </section>
+
+    <section class="seccion panel" id="variables">
+      <p class="ceja">04 · Variables analizadas</p>
+      <h2>Dos columnas, dos funciones</h2>
+      <div class="tabla-contenedor">
+        <table>
+          <thead><tr><th>Variable original</th><th>Tipo</th><th>Uso</th></tr></thead>
+          <tbody>
+            <tr><td><code>Años__ESTANDAR</code></td><td>Temporal (año)</td><td>Orden cronológico de cada observación</td></tr>
+            <tr><td><code>Value (Datos)</code></td><td>Numérica</td><td>Distribución y valor registrado por año</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top: 1rem;">La unidad y el significado de <code>Value (Datos)</code> son desconocidos a partir del archivo.</p>
+    </section>
+
+    <section class="seccion panel" id="graficos">
+      <p class="ceja">05 · Visualizaciones</p>
+      <h2>El recorrido de los datos</h2>
+      <p class="introduccion">Ambos gráficos se generaron con Altair. Los subtítulos indican el tamaño de muestra y la fuente disponible.</p>
+      <article>
+        <h3>Gráfico principal · cambio a través del tiempo</h3>
+        <iframe class="grafico" src="graficos/cambio_tiempo.html" title="Gráfico de línea del valor por año, 1961 a 2025" loading="lazy"></iframe>
+        <a class="enlace-grafico" href="graficos/cambio_tiempo.html">Abrir el gráfico temporal en una página aparte</a>
+      </article>
+      <article style="margin-top: 2rem;">
+        <h3>Gráfico secundario · distribución</h3>
+        <iframe class="grafico" src="graficos/distribucion.html" title="Histograma de distribución de los 65 valores" loading="lazy"></iframe>
+        <a class="enlace-grafico" href="graficos/distribucion.html">Abrir el histograma en una página aparte</a>
+      </article>
+    </section>
+
+    <section class="seccion panel" id="interpretacion">
+      <p class="ceja">06 · Interpretación</p>
+      <h2>Qué muestran los registros</h2>
+      <div class="rejilla-texto">
+        <div>
+          <h3>Distribución</h3>
+          <p>Los valores van de −0,897 a 5,119. Se observaron 12 valores negativos y 53 positivos. La media es 1,541738 y la mediana 1,359. Estas cifras describen el conjunto disponible, no explican el fenómeno medido.</p>
+        </div>
+        <div>
+          <h3>Variación temporal</h3>
+          <p>Entre el valor de 1961 (−0,072) y el de 2025 (4,097), la diferencia es +4,169. La serie fluctúa y no aumenta de manera continua. El máximo es 5,119 en 2024; el mínimo, −0,897 en 1976.</p>
+        </div>
+      </div>
+      <p>La mayor subida interanual observada fue +1,853 hasta 2023; la mayor bajada fue −1,294 hasta 2021. No se infieren causas.</p>
+      <p><a href="lecturas.md">Consultar las lecturas detalladas y las tablas con las cifras exactas</a>.</p>
+    </section>
+
+    <section class="seccion panel" id="hallazgos">
+      <p class="ceja">07 · Hallazgos principales</p>
+      <h2>Resumen descriptivo</h2>
+      <ul>
+        <li>El archivo contiene 65 registros anuales completos para 1961–2025.</li>
+        <li>El valor más bajo se registró en 1976 (−0,897) y el más alto en 2024 (5,119).</li>
+        <li>El cambio entre el primer y el último registro es positivo (+4,169), aunque hay fluctuaciones intermedias.</li>
+        <li>Estos hallazgos requieren validación contextual antes de asignarles un significado sustantivo.</li>
+      </ul>
+    </section>
+
+    <section class="seccion panel" id="limitaciones">
+      <p class="ceja">08 · Limitaciones</p>
+      <h2>Lo que los datos no permiten afirmar</h2>
+      <ul>
+        <li>El archivo no especifica unidad, definición, fuente original ni contexto de recolección de la variable numérica.</li>
+        <li>La tendencia descriptiva no prueba causalidad ni permite explicar por qué cambian los valores.</li>
+        <li>No hay información sobre población, cobertura o método de muestreo; por tanto, no se afirma representatividad.</li>
+        <li>La comparación temporal presupone que los registros son comparables entre años, algo que debe confirmar la persona responsable de los datos.</li>
+      </ul>
+    </section>
+
+    <section class="seccion panel" id="herramientas">
+      <p class="ceja">09 · Herramientas</p>
+      <h2>Proyecto reproducible</h2>
+      <p>Python, pandas, NumPy y Altair. Los scripts numerados están en <code>analisis/</code>; los datos limpios, gráficos y documentación también pueden consultarse en este repositorio.</p>
+    </section>
+
+    <section class="seccion panel" id="creditos">
+      <p class="ceja">10 · Créditos</p>
+      <h2>Procedencia y autoría</h2>
+      <p>Dataset proporcionado por la persona solicitante; autoría, fuente original y metodología de recolección pendientes de confirmar. Autor del proyecto: pendiente de indicar.</p>
+    </section>
+
+    <footer>
+      <p>Análisis descriptivo de los datos disponibles · Preparado para publicarse desde la rama <code>main</code>, carpeta <code>/docs</code>.</p>
+    </footer>
+  </main>
+</body>
+</html>

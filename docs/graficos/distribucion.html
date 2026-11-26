@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    #vis.vega-embed {
+      width: 100%;
+      display: flex;
+    }
+
+    #vis.vega-embed details,
+    #vis.vega-embed details summary {
+      position: relative;
+    }
+  </style>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega@6"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.1"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-embed@7"></script>
+</head>
+<body>
+  <div id="vis"></div>
+  <script>
+    (function(vegaEmbed) {
+      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300, "stroke": null}, "axis": {"domainColor": "#a8b5c3", "gridColor": "#e9eef3", "labelColor": "#405268", "titleColor": "#1c2b3a"}, "background": "#ffffff", "title": {"color": "#12283d", "fontSize": 20, "subtitleColor": "#52677a"}}, "data": {"name": "data-7819304d0e8c3787ae3477380f2f5ad7"}, "mark": {"type": "bar", "color": "#2563a6", "stroke": "#183b5b", "strokeWidth": 1}, "encoding": {"tooltip": [{"field": "intervalo", "title": "Intervalo", "type": "nominal"}, {"field": "frecuencia", "format": "d", "title": "Observaciones", "type": "quantitative"}], "x": {"axis": {"format": ".1f", "tickCount": 8}, "field": "inicio", "title": "Valor (unidad no especificada)", "type": "quantitative"}, "x2": {"field": "fin"}, "y": {"field": "frecuencia", "title": "Cantidad de observaciones", "type": "quantitative"}}, "height": 350, "title": {"text": "Distribuci\u00f3n de los valores observados", "anchor": "start", "subtitle": ["Histograma de 65 observaciones (n = 65)", "Fuente: Archivo proporcionado: Hoja 3_data.csv; procedencia original pendiente"]}, "width": "container", "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json", "datasets": {"data-7819304d0e8c3787ae3477380f2f5ad7": [{"inicio": -0.897, "fin": -0.2954, "frecuencia": 8, "intervalo": "[-0.8970, -0.2954)"}, {"inicio": -0.2954, "fin": 0.3062, "frecuencia": 5, "intervalo": "[-0.2954, 0.3062)"}, {"inicio": 0.3062, "fin": 0.9078000000000002, "frecuencia": 11, "intervalo": "[0.3062, 0.9078)"}, {"inicio": 0.9078000000000002, "fin": 1.5094, "frecuencia": 11, "intervalo": "[0.9078, 1.5094)"}, {"inicio": 1.5094, "fin": 2.1109999999999998, "frecuencia": 9, "intervalo": "[1.5094, 2.1110)"}, {"inicio": 2.1109999999999998, "fin": 2.7126, "frecuencia": 8, "intervalo": "[2.1110, 2.7126)"}, {"inicio": 2.7126, "fin": 3.3141999999999996, "frecuencia": 5, "intervalo": "[2.7126, 3.3142)"}, {"inicio": 3.3141999999999996, "fin": 3.9158, "frecuencia": 4, "intervalo": "[3.3142, 3.9158)"}, {"inicio": 3.9158, "fin": 4.5174, "frecuencia": 2, "intervalo": "[3.9158, 4.5174)"}, {"inicio": 4.5174, "fin": 5.119, "frecuencia": 2, "intervalo": "[4.5174, 5.1190]"}]}};
+      var embedOpt = {"actions": false, "mode": "vega-lite"};
+
+      function showError(el, error){
+          el.innerHTML = ('<div style="color:red;">'
+                          + '<p>JavaScript Error: ' + error.message + '</p>'
+                          + "<p>This usually means there's a typo in your chart specification. "
+                          + "See the javascript console for the full traceback.</p>"
+                          + '</div>');
+          throw error;
+      }
+      const el = document.getElementById('vis');
+      vegaEmbed("#vis", spec, embedOpt)
+        .catch(error => showError(el, error));
+    })(vegaEmbed);
+
+  </script>
+</body>
+</html>
