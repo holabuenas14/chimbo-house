@@ -22,7 +22,7 @@ Se solicitó desarrollar por etapas un proyecto reproducible de análisis de dat
 - El plan de limpieza fue aprobado expresamente antes de ejecutarla.
 - La limpieza conservó 65 filas y renombró las columnas a `anio` y `valor`.
 - Los gráficos de distribución y cambio temporal se generaron con Altair; las tablas exactas y las lecturas se generaron con los scripts numerados.
-- Se creó `docs/index.html` con gráficos integrados y diseño adaptable. GitHub Pages no se activó y no se hicieron cambios remotos.
+- Se creó `docs/index.html` con gráficos integrados y diseño adaptable. En la entrega inicial no se activó Pages ni se hicieron cambios remotos; la publicación posterior tras autorización se registra al final de esta bitácora.
 - La persona solicitante confirmó el nombre oficial del proyecto: “Proyecto Papoi”. No indicó autor, significado/unidad/fuente de `Value (Datos)` ni metodología de recolección; esos marcadores permanecen pendientes.
 
 ## Errores y correcciones
@@ -35,8 +35,13 @@ Se solicitó desarrollar por etapas un proyecto reproducible de análisis de dat
 
 ## Decisiones pendientes de aprobación o validación
 
-- El plan de limpieza no se ejecutará hasta recibir aprobación expresa.
 - Validar personalmente el significado, unidad, fuente y contexto de recolección de `Value (Datos)`.
 - Proporcionar el nombre del autor y cualquier información de metodología de recolección que se quiera publicar.
-- Indicar el autor y completar el enlace de GitHub Pages cuando exista.
+- Indicar el autor y completar el enlace de GitHub Pages cuando el sitio quede activo.
 - Confirmar la comparabilidad metodológica de los registros entre años antes de interpretar el cambio temporal sustantivamente.
+
+## Publicación remota
+
+- Con autorización expresa, se publicó el proyecto en `main` mediante el commit `8bcaada`.
+- La creación de GitHub Pages desde `main` y `/docs` respondió `403 Resource not accessible by integration`; la consulta posterior no encontró un sitio configurado (`404`).
+- La URL esperada `https://holabuenas14.github.io/chimbo-house/` todavía responde `404`. La página está en el repositorio, pero falta activar Pages desde **Settings → Pages** con la rama `main` y la carpeta `/docs`.
